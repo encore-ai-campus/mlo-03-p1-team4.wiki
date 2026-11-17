@@ -22,10 +22,10 @@ MariaDB 표 12개 + 뷰 1개, MongoDB 컬렉션 3개입니다. 상세: [DB 명�
 
 ## MongoDB
 
-| 컬렉션 | 내용 | 보관 |
+| 컬렉션(DB.컬렉션) | 내용 | 보관 |
 | --- | --- | --- |
-| `user_events` | 사용자 이벤트 원본(`event_id` UNIQUE, `is_synthetic`, `server`) | 365일(TTL) |
-| `event_daily` | 날짜·이벤트·공간별 집계, 발표·분석 기준 | 계속 |
-| `crawl_raw` | 크롤링 추출값(업체 이름·사진·후기 없음), 등록되면 `venue_id` | 계속 |
+| `space_rental_analytics.events` | 사용자·서버 이벤트 원본(`event_id` UNIQUE, `is_synthetic`, `server`) | 365일(TTL, `received_at`) |
+| `space_rental_analytics.event_daily` | 날짜·이벤트·공간별 집계, 발표·분석 기준 | 계속 |
+| `crawl.crawl_raw` | 크롤링 추출값(업체 이름·사진·후기 없음), 등록되면 `venue_id` | 계속 |
 
 정의: [`docs/db/mongo_init.js`](https://github.com/encore-ai-campus/mlo-03-p1-team4/blob/develop/docs/db/mongo_init.js)
